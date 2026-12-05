@@ -290,3 +290,15 @@ h2{font-weight:500;letter-spacing:-.025em;color:var(--ink);font-size:clamp(39px,
 #venue-map img { display:block; width:min(100%,212px); aspect-ratio:1; margin:12px auto; }
 #venue-map a { color:#233b60; }
 #venue-map button { margin-top:12px; padding:5px 18px; border:1px solid #b99b68; border-radius:20px; background:transparent; color:#233b60; }
+
+/* Both opening panels share one continuous painting behind the bell. */
+.intro .intro-door {
+  inset: 0;
+  border: 0;
+  background-position: center;
+  transform: none;
+}
+.intro-door.left { clip-path: inset(0 calc(50% - 1px) 0 0); }
+.intro-door.right { clip-path: inset(0 0 0 50%); }
+.intro.opening .intro-door.left { transform: translateX(-51%); }
+.intro.opening .intro-door.right { transform: translateX(51%); }
