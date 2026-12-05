@@ -259,3 +259,17 @@ h2{font-weight:500;letter-spacing:-.025em;color:var(--ink);font-size:clamp(39px,
 }
 .events #calendar svg { color: #efcf95; flex: none; }
 .events #calendar:focus-visible { outline: 2px solid #213960; outline-offset: 4px; }
+
+.letter-heart {
+  display: inline-block;
+  transform-origin: 50% 60%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter-heart { animation: letter-heartbeat 2.2s ease-in-out infinite; }
+}
+@keyframes letter-heartbeat {
+  0%, 42%, 100% { transform: scale(1); }
+  16% { transform: scale(1.09); }
+  27% { transform: scale(1.025); }
+  34% { transform: scale(1.055); }
+}
