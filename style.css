@@ -259,3 +259,41 @@ h2{font-weight:500;letter-spacing:-.025em;color:var(--ink);font-size:clamp(39px,
 }
 .events #calendar svg { color: #efcf95; flex: none; }
 .events #calendar:focus-visible { outline: 2px solid #213960; outline-offset: 4px; }
+
+.cover-motion {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+  z-index: 0;
+}
+/* Match the cover image's 48% horizontal focal point at every aspect ratio. */
+.cover-landscape {
+  position: absolute;
+  left: 48%;
+  top: 50%;
+  width: max(100cqw, 177.77778cqh);
+  max-width: none;
+  transform: translate(-48%, -50%);
+}
+.sky-pair, .lake-glints { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .opened .lake-glints { opacity: 1; }
+  .opened .lake-glints path { animation: lake-reflection 5s ease-in-out infinite alternate; }
+  .opened .lake-glints path + path { animation-delay: -3s; }
+  .opened .sky-pair { animation: distant-flight 24s linear infinite; }
+  .opened .distant-wings { transform-box: fill-box; transform-origin: center bottom; animation: wingbeat 1.1s ease-in-out infinite alternate; }
+  .opened .sky-pair g + g path { animation-delay: -.7s; }
+}
+@keyframes lake-reflection {
+  from { opacity: .06; transform: translateX(-.7px); }
+  to { opacity: .64; transform: translateX(.9px); }
+}
+@keyframes distant-flight {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: .64; }
+  38% { opacity: .7; transform: translate(23px,-4px); }
+  68%, 100% { opacity: 0; transform: translate(43px,-3px); }
+}
+@keyframes wingbeat { to { transform: scaleY(-.3); } }
