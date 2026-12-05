@@ -1,7 +1,7 @@
 const events=[
 {title:'Sangeeth',date:'13th December',start:'20261213',end:'20261214',art:'music'},
 {title:'Pellikoduku',date:'19th December',start:'20261219',end:'20261220',art:'lamp'},
-{title:'Sundowner',sub:'Haldi & Mehendi',date:'20th December',start:'20261220',end:'20261221',art:'sun'},
+{title:'Sundowner',date:'20th December',start:'20261220',end:'20261221',art:'sun'},
 {title:'The Wedding!',date:'23rd December',start:'20261223',end:'20261224',art:'wedding'},
 {title:'Vratham',date:'26th December',start:'20261226',end:'20261227',art:'kalash'},
 {title:'Reception',date:'27th December',start:'20261227',end:'20261228',art:'reception'}];
