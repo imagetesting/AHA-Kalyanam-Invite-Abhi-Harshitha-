@@ -244,3 +244,18 @@ h2{font-weight:500;letter-spacing:-.025em;color:var(--ink);font-size:clamp(39px,
 .hero .hero-top .eyebrow,.hero .hero-top .hashtag{color:#fff;text-shadow:0 2px 5px #081b2e}
 .intro-content>p:nth-of-type(2){color:#fff;font-weight:500;text-shadow:0 2px 5px #081b2e}
 @media(max-width:350px){.hero h1{font-size:47px}}
+
+.events #calendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  background: linear-gradient(140deg, #304c73, #192c4b);
+  color: #fff5e2;
+  border: 1px solid #b99b68;
+  box-shadow: inset 0 0 0 3px #243955, inset 0 0 0 4px #ac936c, 0 4px 12px #172b471c;
+}
+.events #calendar svg { color: #efcf95; flex: none; }
+.events #calendar:focus-visible { outline: 2px solid #213960; outline-offset: 4px; }
