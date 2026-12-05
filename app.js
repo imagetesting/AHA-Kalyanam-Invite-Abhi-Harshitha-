@@ -31,7 +31,52 @@ if(location.hash&&location.hash!=='#home')openInvite(true);
 const menu=document.getElementById('menu'),mb=document.getElementById('menu-button');function closeMenu(){menu.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open navigation')}mb.addEventListener('click',()=>{if(menu.hidden){menu.hidden=false;mb.setAttribute('aria-expanded','true');mb.setAttribute('aria-label','Close navigation')}else closeMenu()});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 function downloadCalendar(selected){const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AHAKALYANAM//Save the Date//EN','CALSCALE:GREGORIAN'];selected.forEach(e=>lines.push('BEGIN:VEVENT','UID:aha-'+e.start+'@ahakalyanam','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+e.start,'DTEND;VALUE=DATE:'+e.end,'SUMMARY:Abhi & Harshitha - '+e.title+(e.sub?' ('+e.sub+')':''),'DESCRIPTION:Save the date. More details and invitations will follow. #AHAKALYANAM','END:VEVENT'));lines.push('END:VCALENDAR');const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=selected.length===1?'AHAKALYANAM-'+selected[0].start+'.ics':'AHAKALYANAM-Save-the-Dates.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 document.getElementById('calendar').addEventListener('click',()=>downloadCalendar(events));list.addEventListener('click',e=>{const b=e.target.closest('[data-event]');if(b)downloadCalendar([events[Number(b.dataset.event)]])});
-const target=new Date('2026-12-13T00:00:00+05:30').getTime();function tick(){const n=Math.max(0,Math.floor((target-Date.now())/1000));const values=[Math.floor(n/86400),Math.floor(n%86400/3600),Math.floor(n%3600/60),n%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));if(n===0)document.getElementById('countnote').textContent='The celebrations have begun!'}tick();setInterval(tick,1000);
+function midnightInIndia(date) {
+  const isoDate = date.slice(0, 4) + '-' + date.slice(4, 6) + '-' + date.slice(6);
+  return Date.parse(isoDate + 'T00:00:00+05:30');
+}
+const schedule = events.map(event => ({
+  ...event,
+  startsAt: midnightInIndia(event.start),
+  endsAt: midnightInIndia(event.end)
+}));
+const timer = document.querySelector('#countdown .timer');
+const panel = document.querySelector('#countdown .time-panel');
+const heading = document.querySelector('#countdown h2');
+const note = document.getElementById('countnote');
+const digits = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
+let phase;
+
+function tick() {
+  const now = Date.now();
+  const event = schedule.find(item => now < item.endsAt);
+  if (!event) {
+    if (phase !== 'finished') {
+      heading.textContent = 'Thank you for celebrating with us!';
+      panel.style.display = 'none';
+      document.querySelector('#countdown .eyebrow').textContent = 'With love and gratitude';
+      phase = 'finished';
+    }
+    return;
+  }
+  const underway = now >= event.startsAt;
+  const nextPhase = event.start + (underway ? '-today' : '-upcoming');
+  if (phase !== nextPhase) {
+    const name = document.createElement('i');
+    name.textContent = event.title;
+    heading.replaceChildren(underway ? 'Celebrating today' : 'Counting down to', document.createElement('br'), name);
+    note.textContent = event.date + ' ' + event.start.slice(0, 4) + (underway ? ' · Time left today' : '');
+    timer.setAttribute('aria-label', (underway ? 'Time remaining today for ' : 'Time until ') + event.title);
+    phase = nextPhase;
+  }
+  const seconds = Math.ceil(((underway ? event.endsAt : event.startsAt) - now) / 1000);
+  const values = [Math.floor(seconds / 86400), Math.floor(seconds % 86400 / 3600), Math.floor(seconds % 3600 / 60), seconds % 60];
+  digits.forEach((digit, i) => { digit.textContent = String(values[i]).padStart(2, '0'); });
+}
+tick();
+setInterval(tick, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+window.addEventListener('pageshow', tick);
 
 // Gentle, silent fireworks: only render while the countdown is visible.
 (()=>{
