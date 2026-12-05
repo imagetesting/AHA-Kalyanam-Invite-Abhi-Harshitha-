@@ -1,10 +1,36 @@
+const venues = {
+  "raaga": {
+    "name": "Raaga Convention",
+    "area": "Janwada, Hyderabad",
+    "address": "Survey No. 756, Shankarpalli Road, Janwada, Hyderabad",
+    "url": "https://g.co/kgs/g7Tf7qT"
+  },
+  "aparna": {
+    "name": "Aparna One",
+    "area": "Shaikpet, Hyderabad",
+    "address": "Shaikpet, Hyderabad, Telangana",
+    "url": "https://www.google.com/maps/search/?api=1&query=Aparna+One+Shaikpet+Hyderabad&query_place_id=ChIJXfW5k7qWyzsRjDfbGhU59x8"
+  },
+  "veera": {
+    "name": "Veera Convention",
+    "area": "Kakinada",
+    "address": "Kakinada, Andhra Pradesh",
+    "url": "https://www.google.com/maps/search/?api=1&query=Veera+Convention+Kakinada+Andhra+Pradesh"
+  },
+  "savaaya": {
+    "name": "Savaaya Convention",
+    "area": "Gandipet, Hyderabad",
+    "address": "Survey Nos. 46 & 47, Osman Sagar Road, Gandipet, Hyderabad",
+    "url": "https://maps.app.goo.gl/5vgPvDg4QegUeUC97"
+  }
+};
 const events=[
-{title:'Sangeeth',date:'13th December',start:'20261213',end:'20261214',art:'music'},
-{title:'Pellikoduku',date:'19th December',start:'20261219',end:'20261220',art:'lamp'},
-{title:'Sundowner',date:'20th December',start:'20261220',end:'20261221',art:'sun'},
-{title:'The Wedding!',date:'23rd December',start:'20261223',end:'20261224',art:'wedding'},
-{title:'Vratham',date:'26th December',start:'20261226',end:'20261227',art:'kalash'},
-{title:'Reception',date:'27th December',start:'20261227',end:'20261228',art:'reception'}];
+{title:'Sangeeth',date:'13th December',start:'20261213',end:'20261214',venue:'raaga',art:'music'},
+{title:'Pellikoduku',date:'19th December',start:'20261219',end:'20261220',venue:'aparna',art:'lamp'},
+{title:'Sundowner',date:'20th December',start:'20261220',end:'20261221',venue:'aparna',art:'sun'},
+{title:'The Wedding!',date:'23rd December',start:'20261223',end:'20261224',venue:'veera',art:'wedding'},
+{title:'Vratham',date:'26th December',start:'20261226',end:'20261227',venue:'aparna',art:'kalash'},
+{title:'Reception',date:'27th December',start:'20261227',end:'20261228',venue:'savaaya',art:'reception'}];
 const art={
 music:'<g transform="translate(80 61) rotate(-23)"><ellipse cx="0" cy="23" rx="22" ry="28" fill="#b87b64" stroke="#8b5f46" stroke-width="2"/><ellipse cx="0" cy="23" rx="15" ry="21" fill="#e4c687" stroke="#b18d54"/><path d="M-4 4V-42H4V4Z" fill="#8b6253"/><path d="M0-40V44" stroke="#f8ebc6" stroke-width="1.4"/><circle cx="0" cy="-45" r="7" fill="#bc9959"/></g><g fill="#b68b4a"><path d="M115 28v29a7 6 0 1 1-4-5V24l16-4v7Z"/><path d="M40 20v22a6 5 0 1 1-3-4V16l13-3v6Z"/></g>',
 lamp:'<g transform="translate(80 69)"><path d="M-45 3Q0 62 45 3Z" fill="#af8250" stroke="#835c38" stroke-width="1.5"/><ellipse rx="45" ry="9" cy="3" fill="#d6b177"/><path d="M0 5C-19-12-2-21 0-47C21-25 20-8 0 5Z" fill="#d79b47"/><path d="M0 4C-5-8 2-16 4-24C9-11 10-4 0 4Z" fill="#fff0ac"/><path d="M-29 17Q0 30 29 17" stroke="#e8cf91" fill="none"/><use href="#lotus" transform="translate(-50 34) scale(.36)"/><use href="#lotus" transform="translate(50 34) scale(.36)"/></g>',
@@ -13,7 +39,37 @@ wedding:'<g stroke="#ae8b54" stroke-width="2" fill="none"><path d="M30 109V42Q80
 kalash:'<g transform="translate(80 65)"><path d="M-12-9Q-40-23-27-47Q-8-36 0-13Q8-36 27-47Q40-23 12-9" fill="#66876b"/><path d="M0-8Q-19-29 0-48Q19-29 0-8" fill="#7e9b72"/><ellipse cy="-9" rx="13" ry="17" fill="#a2784e"/><path d="M-21 0H21L15 9Q45 25 28 47Q0 62-28 47Q-45 25-15 9Z" fill="#c1a16b" stroke="#8f714a" stroke-width="1.5"/><path d="M-31 30Q0 43 31 30M-28 42Q0 52 28 42" fill="none" stroke="#f4dea5" stroke-width="2"/><circle cy="27" r="7" fill="#a97265"/></g>',
 reception:'<g transform="translate(80 67)"><g transform="translate(-28 6) rotate(-16)"><path d="M-16-40H16L13-8Q0 9-13-8Z" fill="#c5d0ae" stroke="#9c8657" stroke-width="1.7"/><path d="M0-1V32M-13 32H13" fill="none" stroke="#9c8657" stroke-width="2"/><path d="M-13-19H13L10-8Q0 5-10-8Z" fill="#d8b878"/></g><g transform="translate(28 6) rotate(16)"><path d="M-16-40H16L13-8Q0 9-13-8Z" fill="#c5d0ae" stroke="#9c8657" stroke-width="1.7"/><path d="M0-1V32M-13 32H13" fill="none" stroke="#9c8657" stroke-width="2"/><path d="M-13-19H13L10-8Q0 5-10-8Z" fill="#d8b878"/></g><path d="M0-49v14m-7-7H7" stroke="#c4a15f" stroke-width="1.5"/></g>'};
 const list=document.getElementById('event-list');
-events.forEach((e,i)=>{const card=document.createElement('article');card.className='event-card reveal';const dateLabel=e.date.replace(' December','').replace(/(\d+)(st|nd|rd|th)/g,'$1<sup>$2</sup>');card.innerHTML='<div class="royal-card-frame" aria-hidden="true"></div><div class="royal-card-content"><div class="painted-event art-'+i+'" aria-hidden="true"></div><h3>'+e.title+'</h3>'+(e.sub?'<p class="event-sub">('+e.sub+')</p>':'')+'<div class="pearl-date-rule" aria-hidden="true"><i></i><i></i><i></i></div><p class="event-date"><span class="event-day">'+dateLabel+'</span><span class="event-month">December 2026</span></p><button class="calendar-one" data-event="'+i+'">＋ Save date</button></div>';list.appendChild(card)});
+events.forEach((e,i)=>{const card=document.createElement('article');card.className='event-card reveal';const dateLabel=e.date.replace(' December','').replace(/(\d+)(st|nd|rd|th)/g,'$1<sup>$2</sup>');card.innerHTML='<div class="royal-card-frame" aria-hidden="true"></div><div class="royal-card-content"><div class="painted-event art-'+i+'" aria-hidden="true"></div><h3>'+e.title+'</h3>'+(e.sub?'<p class="event-sub">('+e.sub+')</p>':'')+'<div class="pearl-date-rule" aria-hidden="true"><i></i><i></i><i></i></div><p class="event-date"><span class="event-day">'+dateLabel+'</span><span class="event-month">December 2026</span></p><button class="calendar-one" data-event="'+i+'">＋ Save date</button></div>';
+  const venue = venues[e.venue];
+  const location = document.createElement('div');
+  location.className = 'event-location';
+  const link = document.createElement('a');
+  link.href = venue.url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = venue.name;
+  const area = document.createElement('span');
+  area.textContent = venue.area;
+  const qr = document.createElement('button');
+  qr.type = 'button';
+  qr.textContent = 'Map QR';
+  qr.setAttribute('aria-label', 'Show map QR code for ' + venue.name);
+  qr.addEventListener('click', () => {
+    const dialog = document.getElementById('venue-map');
+    dialog.querySelector('h2').textContent = venue.name;
+    dialog.querySelector('p').textContent = venue.address;
+    dialog.querySelector('img').src = 'maps/' + e.venue + '.svg';
+    dialog.querySelector('a').href = venue.url;
+    dialog.showModal();
+  });
+  const save = card.querySelector('.calendar-one');
+  const actions = document.createElement('div');
+  actions.className = 'venue-actions';
+  location.append(link, area);
+  save.before(location, actions);
+  actions.append(qr, save);
+  list.appendChild(card);
+});
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal:not(.event-card)').forEach(e=>io.observe(e));
 const cardObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.22){e.target.classList.add('visible');cardObserver.unobserve(e.target)}}),{threshold:.22});
