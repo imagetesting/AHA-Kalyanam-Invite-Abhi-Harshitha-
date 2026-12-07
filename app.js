@@ -25,12 +25,13 @@ const venues = {
   }
 };
 const events=[
-{title:'Sangeeth',date:'13th December',start:'20261213',end:'20261214',venue:'raaga',art:'music'},
-{title:'Pellikoduku',date:'19th December',start:'20261219',end:'20261220',venue:'aparna',art:'lamp'},
-{title:'Sundowner',date:'20th December',start:'20261220',end:'20261221',venue:'aparna',art:'sun'},
-{title:'The Wedding!',date:'23rd December',start:'20261223',end:'20261224',venue:'veera',art:'wedding'},
-{title:'Vratham',date:'26th December',start:'20261226',end:'20261227',venue:'aparna',art:'kalash'},
-{title:'Reception',date:'27th December',start:'20261227',end:'20261228',venue:'savaaya',art:'reception'}];
+{title:'Sangeeth',date:'13th December',start:'20261213',end:'20261214',time:'19:30',timing:'7:30 PM onwards',venue:'raaga',art:0},
+{title:'Pellikoduku',date:'19th December',start:'20261219',end:'20261220',time:'08:00',timing:'8:00 AM followed by lunch',venue:'aparna',art:1},
+{title:'Sundowner',date:'20th December',start:'20261220',end:'20261221',venue:'aparna',art:2},
+{title:'Pre-wedding Reception',timing:'7:30 PM onwards',time:'19:30',art:5,pending:true},
+{title:'The Wedding!',date:'23rd December',start:'20261223',end:'20261224',time:'03:18',timing:'3:18 AM',venue:'veera',art:3},
+{title:'Vratham',date:'26th December',start:'20261226',end:'20261227',time:'08:00',timing:'8:00 AM followed by lunch',venue:'aparna',art:4},
+{title:'Reception',date:'27th December',start:'20261227',end:'20261228',time:'19:30',timing:'7:30 PM onwards',venue:'savaaya',art:5}];
 const art={
 music:'<g transform="translate(80 61) rotate(-23)"><ellipse cx="0" cy="23" rx="22" ry="28" fill="#b87b64" stroke="#8b5f46" stroke-width="2"/><ellipse cx="0" cy="23" rx="15" ry="21" fill="#e4c687" stroke="#b18d54"/><path d="M-4 4V-42H4V4Z" fill="#8b6253"/><path d="M0-40V44" stroke="#f8ebc6" stroke-width="1.4"/><circle cx="0" cy="-45" r="7" fill="#bc9959"/></g><g fill="#b68b4a"><path d="M115 28v29a7 6 0 1 1-4-5V24l16-4v7Z"/><path d="M40 20v22a6 5 0 1 1-3-4V16l13-3v6Z"/></g>',
 lamp:'<g transform="translate(80 69)"><path d="M-45 3Q0 62 45 3Z" fill="#af8250" stroke="#835c38" stroke-width="1.5"/><ellipse rx="45" ry="9" cy="3" fill="#d6b177"/><path d="M0 5C-19-12-2-21 0-47C21-25 20-8 0 5Z" fill="#d79b47"/><path d="M0 4C-5-8 2-16 4-24C9-11 10-4 0 4Z" fill="#fff0ac"/><path d="M-29 17Q0 30 29 17" stroke="#e8cf91" fill="none"/><use href="#lotus" transform="translate(-50 34) scale(.36)"/><use href="#lotus" transform="translate(50 34) scale(.36)"/></g>',
@@ -39,35 +40,52 @@ wedding:'<g stroke="#ae8b54" stroke-width="2" fill="none"><path d="M30 109V42Q80
 kalash:'<g transform="translate(80 65)"><path d="M-12-9Q-40-23-27-47Q-8-36 0-13Q8-36 27-47Q40-23 12-9" fill="#66876b"/><path d="M0-8Q-19-29 0-48Q19-29 0-8" fill="#7e9b72"/><ellipse cy="-9" rx="13" ry="17" fill="#a2784e"/><path d="M-21 0H21L15 9Q45 25 28 47Q0 62-28 47Q-45 25-15 9Z" fill="#c1a16b" stroke="#8f714a" stroke-width="1.5"/><path d="M-31 30Q0 43 31 30M-28 42Q0 52 28 42" fill="none" stroke="#f4dea5" stroke-width="2"/><circle cy="27" r="7" fill="#a97265"/></g>',
 reception:'<g transform="translate(80 67)"><g transform="translate(-28 6) rotate(-16)"><path d="M-16-40H16L13-8Q0 9-13-8Z" fill="#c5d0ae" stroke="#9c8657" stroke-width="1.7"/><path d="M0-1V32M-13 32H13" fill="none" stroke="#9c8657" stroke-width="2"/><path d="M-13-19H13L10-8Q0 5-10-8Z" fill="#d8b878"/></g><g transform="translate(28 6) rotate(16)"><path d="M-16-40H16L13-8Q0 9-13-8Z" fill="#c5d0ae" stroke="#9c8657" stroke-width="1.7"/><path d="M0-1V32M-13 32H13" fill="none" stroke="#9c8657" stroke-width="2"/><path d="M-13-19H13L10-8Q0 5-10-8Z" fill="#d8b878"/></g><path d="M0-49v14m-7-7H7" stroke="#c4a15f" stroke-width="1.5"/></g>'};
 const list=document.getElementById('event-list');
-events.forEach((e,i)=>{const card=document.createElement('article');card.className='event-card reveal';const dateLabel=e.date.replace(' December','').replace(/(\d+)(st|nd|rd|th)/g,'$1<sup>$2</sup>');card.innerHTML='<div class="royal-card-frame" aria-hidden="true"></div><div class="royal-card-content"><div class="painted-event art-'+i+'" aria-hidden="true"></div><h3>'+e.title+'</h3>'+(e.sub?'<p class="event-sub">('+e.sub+')</p>':'')+'<div class="pearl-date-rule" aria-hidden="true"><i></i><i></i><i></i></div><p class="event-date"><span class="event-day">'+dateLabel+'</span><span class="event-month">December 2026</span></p><button class="calendar-one" data-event="'+i+'">＋ Save date</button></div>';
-  const venue = venues[e.venue];
-  const location = document.createElement('div');
-  location.className = 'event-location';
-  const link = document.createElement('a');
-  link.href = venue.url;
-  link.target = '_blank';
-  link.rel = 'noopener';
-  link.textContent = venue.name;
-  const area = document.createElement('span');
-  area.textContent = venue.area;
-  const qr = document.createElement('button');
-  qr.type = 'button';
-  qr.textContent = 'Map QR';
-  qr.setAttribute('aria-label', 'Show map QR code for ' + venue.name);
-  qr.addEventListener('click', () => {
-    const dialog = document.getElementById('venue-map');
-    dialog.querySelector('h2').textContent = venue.name;
-    dialog.querySelector('p').textContent = venue.address;
-    dialog.querySelector('img').src = 'maps/' + e.venue + '.svg';
-    dialog.querySelector('a').href = venue.url;
-    dialog.showModal();
-  });
-  const save = card.querySelector('.calendar-one');
-  const actions = document.createElement('div');
-  actions.className = 'venue-actions';
-  location.append(link, area);
-  save.before(location, actions);
-  actions.append(qr, save);
+function directionsUrl(venue) {
+  const destination = encodeURIComponent(venue.name + ', ' + venue.address + ', India');
+  const placeId = new URL(venue.url).searchParams.get('query_place_id');
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + destination + (placeId ? '&destination_place_id=' + encodeURIComponent(placeId) : '');
+}
+events.forEach((e,i)=>{
+  const card=document.createElement('article');
+  card.className='event-card reveal'+(e.pending?' event-pending':'');
+  const dateLabel=e.date?e.date.replace(' December','').replace(/(\d+)(st|nd|rd|th)/g,'$1<sup>$2</sup>'):'Date to be announced';
+  card.innerHTML='<div class="royal-card-frame" aria-hidden="true"></div><div class="royal-card-content"><div class="painted-event art-'+e.art+'" aria-hidden="true"></div><h3>'+e.title+'</h3><div class="pearl-date-rule" aria-hidden="true"><i></i><i></i><i></i></div><p class="event-date"><span class="event-day">'+dateLabel+'</span>'+(e.date?'<span class="event-month">December 2026</span>':'')+'</p>'+(e.timing?'<p class="event-time">'+e.timing+'</p>':'')+'</div>';
+  const content=card.querySelector('.royal-card-content');
+  const venue=venues[e.venue];
+  if(venue){
+    const location=document.createElement('div');
+    location.className='event-location';
+    const link=document.createElement('a');
+    link.href=venue.url;
+    link.target='_blank';
+    link.rel='noopener';
+    link.textContent=venue.name;
+    const area=document.createElement('span');
+    area.textContent=venue.area;
+    location.append(link,area);
+    content.append(location);
+    const actions=document.createElement('div');
+    actions.className='venue-actions';
+    const directions=document.createElement('a');
+    directions.className='directions-button';
+    directions.href=directionsUrl(venue);
+    directions.target='_blank';
+    directions.rel='noopener';
+    directions.textContent='Directions';
+    directions.setAttribute('aria-label','Get directions to '+venue.name);
+    const save=document.createElement('button');
+    save.type='button';
+    save.className='calendar-one';
+    save.dataset.event=i;
+    save.textContent='＋ Save date';
+    actions.append(directions,save);
+    content.append(actions);
+  } else {
+    const pending=document.createElement('p');
+    pending.className='event-location';
+    pending.textContent='Venue to be announced';
+    content.append(pending);
+  }
   list.appendChild(card);
 });
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
@@ -85,16 +103,32 @@ document.getElementById('open').addEventListener('click', () => {
 document.getElementById('skip').addEventListener('click',()=>openInvite(true));
 if(location.hash&&location.hash!=='#home')openInvite(true);
 const menu=document.getElementById('menu'),mb=document.getElementById('menu-button');function closeMenu(){menu.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open navigation')}mb.addEventListener('click',()=>{if(menu.hidden){menu.hidden=false;mb.setAttribute('aria-expanded','true');mb.setAttribute('aria-label','Close navigation')}else closeMenu()});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-function downloadCalendar(selected){const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AHAKALYANAM//Save the Date//EN','CALSCALE:GREGORIAN'];selected.forEach(e=>lines.push('BEGIN:VEVENT','UID:aha-'+e.start+'@ahakalyanam','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+e.start,'DTEND;VALUE=DATE:'+e.end,'SUMMARY:Abhi & Harshitha - '+e.title+(e.sub?' ('+e.sub+')':''),'DESCRIPTION:Save the date. More details and invitations will follow. #AHAKALYANAM','END:VEVENT'));lines.push('END:VCALENDAR');const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=selected.length===1?'AHAKALYANAM-'+selected[0].start+'.ics':'AHAKALYANAM-Save-the-Dates.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-document.getElementById('calendar').addEventListener('click',()=>downloadCalendar(events));list.addEventListener('click',e=>{const b=e.target.closest('[data-event]');if(b)downloadCalendar([events[Number(b.dataset.event)]])});
-function midnightInIndia(date) {
-  const isoDate = date.slice(0, 4) + '-' + date.slice(4, 6) + '-' + date.slice(6);
-  return Date.parse(isoDate + 'T00:00:00+05:30');
+function escapeICS(value){return String(value).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')}
+function downloadCalendar(selected){
+  selected=selected.filter(e=>e.start);
+  if(!selected.length)return;
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AHAKALYANAM//Save the Date//EN','CALSCALE:GREGORIAN'];
+  selected.forEach(e=>{
+    const venue=venues[e.venue];
+    lines.push('BEGIN:VEVENT','UID:aha-'+e.start+'@ahakalyanam','DTSTAMP:'+stamp);
+    if(e.time)lines.push('DTSTART:'+new Date(eventTimeInIndia(e.start,e.time)).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z'));
+    else lines.push('DTSTART;VALUE=DATE:'+e.start,'DTEND;VALUE=DATE:'+e.end);
+    lines.push('SUMMARY:'+escapeICS('Abhi & Harshitha - '+e.title),'LOCATION:'+escapeICS(venue.name+', '+venue.address),'DESCRIPTION:'+escapeICS((e.timing?e.timing+'. ':'')+'#AHAKALYANAM'),'URL:'+directionsUrl(venue),'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=selected.length===1?'AHAKALYANAM-'+selected[0].start+'.ics':'AHAKALYANAM-Save-the-Dates.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-const schedule = events.map(event => ({
+document.getElementById('calendar').addEventListener('click',()=>downloadCalendar(events));list.addEventListener('click',e=>{const b=e.target.closest('[data-event]');if(b)downloadCalendar([events[Number(b.dataset.event)]])});
+function eventTimeInIndia(date,time='00:00') {
+  const isoDate = date.slice(0, 4) + '-' + date.slice(4, 6) + '-' + date.slice(6);
+  return Date.parse(isoDate + 'T' + time + ':00+05:30');
+}
+const schedule = events.filter(event=>event.start).map(event => ({
   ...event,
-  startsAt: midnightInIndia(event.start),
-  endsAt: midnightInIndia(event.end)
+  startsAt: eventTimeInIndia(event.start,event.time),
+  endsAt: eventTimeInIndia(event.end)
 }));
 const timer = document.querySelector('#countdown .timer');
 const panel = document.querySelector('#countdown .time-panel');
@@ -121,7 +155,7 @@ function tick() {
     const name = document.createElement('i');
     name.textContent = event.title;
     heading.replaceChildren(underway ? 'Celebrating today' : 'Counting down to', document.createElement('br'), name);
-    note.textContent = event.date + ' ' + event.start.slice(0, 4) + (underway ? ' · Time left today' : '');
+    note.textContent = event.date + ' ' + event.start.slice(0, 4) + (event.timing ? ' · ' + event.timing : '') + (underway ? ' · Time left today' : '');
     timer.setAttribute('aria-label', (underway ? 'Time remaining today for ' : 'Time until ') + event.title);
     phase = nextPhase;
   }
