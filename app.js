@@ -28,7 +28,7 @@ const events=[
 {title:'Sangeeth',date:'13th December',start:'20261213',end:'20261214',time:'19:30',timing:'7:30 PM onwards',venue:'raaga',art:0},
 {title:'Pellikoduku',date:'19th December',start:'20261219',end:'20261220',time:'11:30',timing:'11:30 AM followed by lunch',venue:'aparna',art:1},
 {title:'Sundowner',date:'20th December',start:'20261220',end:'20261221',venue:'aparna',art:2},
-{title:'Pre-wedding Reception',date:'22nd December',start:'20261222',end:'20261223',timing:'7:30 PM onwards',time:'19:30',venue:'veera',art:5},
+{title:'Pre-wedding Reception',date:'23rd December',start:'20261223',end:'20261224',timing:'7:30 PM onwards',time:'19:30',venue:'veera',art:5},
 {title:'The Wedding!',date:'23rd December',start:'20261223',end:'20261224',time:'03:18',timing:'3:18 AM',venue:'veera',art:3},
 {title:'Vratham',date:'26th December',start:'20261226',end:'20261227',time:'08:00',timing:'8:00 AM followed by lunch',venue:'aparna',art:4},
 {title:'Reception',date:'27th December',start:'20261227',end:'20261228',time:'19:30',timing:'7:30 PM onwards',venue:'savaaya',art:5}];
@@ -112,7 +112,7 @@ function downloadCalendar(selected){
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AHAKALYANAM//Save the Date//EN','CALSCALE:GREGORIAN'];
   selected.forEach(e=>{
     const venue=venues[e.venue];
-    lines.push('BEGIN:VEVENT','UID:aha-'+e.start+'@ahakalyanam','DTSTAMP:'+stamp);
+    lines.push('BEGIN:VEVENT','UID:aha-'+e.start+'-'+e.title.toLowerCase().replace(/[^a-z]+/g,'-')+'@ahakalyanam','DTSTAMP:'+stamp);
     if(e.time)lines.push('DTSTART:'+new Date(eventTimeInIndia(e.start,e.time)).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z/,'Z'));
     else lines.push('DTSTART;VALUE=DATE:'+e.start,'DTEND;VALUE=DATE:'+e.end);
     lines.push('SUMMARY:'+escapeICS('Abhi & Harshitha - '+e.title),'LOCATION:'+escapeICS(venue.name+', '+venue.address),'DESCRIPTION:'+escapeICS((e.timing?e.timing+'. ':'')+'#AHAKALYANAM'),'URL:'+directionsUrl(venue),'END:VEVENT');
@@ -130,7 +130,7 @@ const schedule = events.filter(event=>event.start).map(event => ({
   ...event,
   startsAt: eventTimeInIndia(event.start,event.time),
   endsAt: eventTimeInIndia(event.end)
-}));
+})).sort((a,b)=>a.startsAt-b.startsAt);
 const timer = document.querySelector('#countdown .timer');
 const panel = document.querySelector('#countdown .time-panel');
 const heading = document.querySelector('#countdown h2');
