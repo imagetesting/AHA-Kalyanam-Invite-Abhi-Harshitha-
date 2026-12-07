@@ -28,7 +28,7 @@ const events=[
 {title:'Sangeeth',date:'13th December',start:'20261213',end:'20261214',time:'19:30',timing:'7:30 PM onwards',venue:'raaga',art:0},
 {title:'Pellikoduku',date:'19th December',start:'20261219',end:'20261220',time:'08:00',timing:'8:00 AM followed by lunch',venue:'aparna',art:1},
 {title:'Sundowner',date:'20th December',start:'20261220',end:'20261221',venue:'aparna',art:2},
-{title:'Pre-wedding Reception',timing:'7:30 PM onwards',time:'19:30',art:5,pending:true},
+{title:'Pre-wedding Reception',timing:'7:30 PM onwards',time:'19:30',venue:'veera',art:5,pending:true},
 {title:'The Wedding!',date:'23rd December',start:'20261223',end:'20261224',time:'03:18',timing:'3:18 AM',venue:'veera',art:3},
 {title:'Vratham',date:'26th December',start:'20261226',end:'20261227',time:'08:00',timing:'8:00 AM followed by lunch',venue:'aparna',art:4},
 {title:'Reception',date:'27th December',start:'20261227',end:'20261228',time:'19:30',timing:'7:30 PM onwards',venue:'savaaya',art:5}];
@@ -78,7 +78,8 @@ events.forEach((e,i)=>{
     save.className='calendar-one';
     save.dataset.event=i;
     save.textContent='＋ Save date';
-    actions.append(directions,save);
+    actions.append(directions);
+    if(e.start)actions.append(save);
     content.append(actions);
   } else {
     const pending=document.createElement('p');
